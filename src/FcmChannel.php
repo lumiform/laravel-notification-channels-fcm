@@ -103,7 +103,7 @@ class FcmChannel
 
             if ($previousErrors && count($previousErrors) && isset($previousErrors['error'])) {
                 $previousError = $previousErrors['error'];
-                $details = $previousError['details'];
+                $details = $previousError['details'] ?? [];
                 $isTokenError = isset($details[1]['fieldViolations'][0]['field'])
                     && $details[1]['fieldViolations'][0]['field'] === 'message.token';
             }
